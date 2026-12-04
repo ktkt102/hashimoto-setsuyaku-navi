@@ -4,201 +4,281 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AIツール活用ナビ | 実際に使っているAIの正直レビューと活用ガイド</title>
-<meta name="description" content="Claude・ChatGPT・Geminiなど、実際に日常で使っているAIツールの正直レビュー、用途別の選び方、料金プランの無駄をなくす考え方、ローカルAI環境の構築ログを発信するサイトです。">
+<meta name="description" content="ChatGPT・Claude・Gemini・Perplexityなど主要AIツールを実際に使って徹底比較。結論ファーストの用途別おすすめ、料金プラン比較表、機能比較、サブスクで損しない考え方まで。2026年12月更新。">
 <style>
-  :root { --main:#5b4bc4; --accent:#ff8c42; --bg:#faf9ff; --card:#ffffff; --text:#2b2b33; --muted:#6b6b78; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:var(--text); line-height:1.75; }
-  header { background:linear-gradient(135deg,#5b4bc4,#7a68e0); color:#fff; padding:44px 20px 34px; text-align:center; }
-  header h1 { margin:0 0 8px; font-size:1.9rem; }
-  header p { margin:0; opacity:.92; font-size:.98rem; }
-  nav { background:#fff; border-bottom:1px solid #e6e2f5; position:sticky; top:0; z-index:10; }
-  nav ul { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; list-style:none; margin:0; padding:8px 10px; }
-  nav a { color:var(--main); text-decoration:none; font-size:.9rem; padding:6px 10px; border-radius:999px; }
-  nav a:hover { background:#efeaff; }
-  main { max-width:880px; margin:0 auto; padding:24px 16px 56px; }
-  section { margin-bottom:36px; }
-  h2 { font-size:1.35rem; border-left:6px solid var(--main); padding-left:10px; margin:0 0 14px; }
-  h3 { font-size:1.08rem; margin:18px 0 6px; }
-  .card { background:var(--card); border:1px solid #e6e2f5; border-radius:12px; padding:16px 18px; margin-bottom:14px; box-shadow:0 1px 3px rgba(60,40,160,.05); }
-  .card p { margin:6px 0; }
-  .tag { display:inline-block; background:#efeaff; color:var(--main); border-radius:999px; padding:1px 10px; font-size:.78rem; margin-right:6px; }
-  .price { color:var(--accent); font-weight:bold; }
-  table { width:100%; border-collapse:collapse; background:#fff; font-size:.92rem; }
-  th, td { border:1px solid #ddd8f2; padding:9px 10px; text-align:left; vertical-align:top; }
-  th { background:#efeaff; }
-  ul.tight { margin:6px 0; padding-left:1.3em; }
-  .note { font-size:.86rem; color:var(--muted); }
-  .cta { display:inline-block; background:var(--main); color:#fff; text-decoration:none; padding:9px 18px; border-radius:8px; font-size:.92rem; }
-  footer { background:#2e2a4a; color:#cfcbe8; text-align:center; padding:26px 16px; font-size:.85rem; }
-  footer p { margin:4px 0; }
+:root { --main:#5b4bc4; --accent:#ff8c42; --bg:#faf9ff; --card:#ffffff; --text:#2b2b33; --muted:#6b6b78;}
+* { box-sizing: border-box;}
+body { margin:0; font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:var(--text); line-height:1.75;}
+header { background:linear-gradient(135deg,#5b4bc4,#7a68e0); color:#fff; padding:44px 20px 34px; text-align:center;}
+header h1 { margin:0 0 8px; font-size:1.9rem;}
+header p { margin:0; opacity:.92; font-size:.98rem;}
+.updated { display:inline-block; background:rgba(255,255,255,.22); border-radius:999px; padding:2px 14px; font-size:.82rem; margin-bottom:12px;}
+nav { background:#fff; border-bottom:1px solid #e6e2f5; position:sticky; top:0; z-index:10;}
+nav ul { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; list-style:none; margin:0; padding:8px 10px;}
+nav a { color:var(--main); text-decoration:none; font-size:.9rem; padding:6px 10px; border-radius:999px;}
+nav a:hover { background:#efeaff;}
+main { max-width:880px; margin:0 auto; padding:24px 16px 56px;}
+section { margin-bottom:36px;}
+h2 { font-size:1.35rem; border-left:6px solid var(--main); padding-left:10px; margin:0 0 14px;}
+h3 { font-size:1.08rem; margin:18px 0 6px;}
+.card { background:var(--card); border:1px solid #e6e2f5; border-radius:12px; padding:16px 18px; margin-bottom:14px; box-shadow:0 1px 3px rgba(60,40,160,.05);}
+.card p { margin:6px 0;}
+.tag { display:inline-block; background:#efeaff; color:var(--main); border-radius:999px; padding:1px 10px; font-size:.78rem; margin-right:6px;}
+.best { background:#fff4e8; border-color:#ffd9ae;}
+.best.rank { color:var(--accent); font-weight:bold;}
+table { width:100%; border-collapse:collapse; background:#fff; font-size:.92rem;}
+th, td { border:1px solid #ddd8f2; padding:9px 10px; text-align:left; vertical-align:top;}
+th { background:#efeaff;}
+td.c, th.c { text-align:center;}
+ul.tight { margin:6px 0; padding-left:1.3em;}
+.note { font-size:.86rem; color:var(--muted);}
+.cta { display:inline-block; background:var(--main); color:#fff; text-decoration:none; padding:9px 18px; border-radius:8px; font-size:.92rem;}
+.faq dt { font-weight:bold; margin-top:14px;}
+.faq dd { margin:4px 0 0 0;}
+footer { background:#2e2a4a; color:#cfcbe8; text-align:center; padding:26px 16px; font-size:.85rem;}
+footer p { margin:4px 0;}
+.scroll { overflow-x:auto;}
 </style>
 </head>
 <body>
 <header>
-  <h1>AIツール活用ナビ</h1>
-  <p>実際に使っているAIツールの正直レビューと、ムダなく使い倒すためのガイド</p>
+<div class="updated">2026年12月更新</div>
+<h1>AIツール活用ナビ</h1>
+<p>実際に使っているAIツールの正直レビューと、ムダなく使い倒すためのガイド</p>
 </header>
 <nav>
-  <ul>
-    <li><a href="#tools">使っているAIツール</a></li>
-    <li><a href="#usecase">用途別の選び方</a></li>
-    <li><a href="#price">料金プランの考え方</a></li>
-    <li><a href="#build">AI環境構築ログ</a></li>
-    <li><a href="#services">おすすめAIサービス</a></li>
-    <li><a href="#start">これから始める人へ</a></li>
-  </ul>
+<ul>
+<li><a href="#conclusion">結論：用途別おすすめ</a></li>
+<li><a href="#compare">料金・機能の比較表</a></li>
+<li><a href="#tools">ツール別レビュー</a></li>
+<li><a href="#price">サブスクの考え方</a></li>
+<li><a href="#build">AI環境構築ログ</a></li>
+<li><a href="#services">おすすめAIサービス</a></li>
+<li><a href="#faq">よくある質問</a></li>
+</ul>
 </nav>
 <main>
 
 <section id="about">
-  <div class="card">
-    <p>このサイトは、AIツールを日常の仕事・調べ物・創作に実際に使っている運営者が、「どれを選べばいいの？」「有料プランは元が取れる？」「サブスクが増えすぎた…」といった疑問に、実体験ベースで答えるサイトです。宣伝文句のコピペではなく、使って分かった向き・不向きを正直に書きます。</p>
-  </div>
+<div class="card">
+<p>「AIツールが多すぎて、結局どれを選べばいいの？」——このサイトは、AIを日常の仕事・調べ物・創作に実際に使っている運営者が、その疑問に<strong>結論から</strong>答えるサイトです。宣伝文句のコピペではなく、使って分かった向き・不向きと、サブスクで損しないための考え方を正直に書きます。</p>
+</div>
+</section>
+
+<section id="conclusion">
+<h2>結論：用途別のおすすめ</h2>
+<div class="scroll">
+<table>
+<tr><th>用途</th><th>おすすめ</th><th>ひとこと</th></tr>
+<tr><td>普段使い（万能型）</td><td><strong>ChatGPT / Claude / Gemini</strong></td><td>迷ったらこの3つの無料版を触って相性で決める</td></tr>
+<tr><td>文章を書く・直す</td><td><strong>Claude</strong></td><td>日本語の自然さと長文の一貫性が強み</td></tr>
+<tr><td>調べ物・リサーチ</td><td><strong>Perplexity / Gemini</strong></td><td>出典つきで調べられる。裏取りがしやすい</td></tr>
+<tr><td>資料の読み込み・要約</td><td><strong>NotebookLM / Claude</strong></td><td>PDFや資料を渡して質問・要約させる使い方</td></tr>
+<tr><td>画像生成</td><td><strong>ChatGPT / Gemini</strong></td><td>対話の流れでそのまま絵が作れる</td></tr>
+<tr><td>プログラミング</td><td><strong>Claude</strong></td><td>コード生成と開発支援ツールの充実度が高い</td></tr>
+<tr><td>Googleサービス連携</td><td><strong>Gemini</strong></td><td>Gmail・ドライブ・ドキュメントと一体化</td></tr>
+</table>
+</div>
+<p class="note">3つとも無料で使えます。「1つに絞る」より「全部登録して使い分ける」のが実は一番強い、というのが使ってみた結論です。有料化は「これがないと困る」と感じた1つだけで十分です。</p>
+</section>
+
+<section id="compare">
+<h2>料金・機能の比較表</h2>
+<h3>料金プラン比較（個人向け・目安）</h3>
+<div class="scroll">
+<table>
+<tr><th>サービス</th><th>無料プラン</th><th>有料プラン（月額目安）</th><th>有料版の主なメリット</th></tr>
+<tr><td>ChatGPT</td><td>あり</td><td>Plus 約3,000円</td><td>上位モデル、画像生成・データ分析の枠拡大、エージェント機能</td></tr>
+<tr><td>Claude</td><td>あり（利用上限あり）</td><td>Pro 20ドル（約3,000円）</td><td>上位モデル、利用枠の拡大、開発支援ツール</td></tr>
+<tr><td>Gemini（Google AI Pro）</td><td>あり</td><td>2,900円（年払いだと月換算 約1,208円）</td><td>上位モデル、大容量ストレージ（5TB）付き、Google連携の強化</td></tr>
+<tr><td>Perplexity</td><td>あり</td><td>Pro 20ドル（約3,000円）</td><td>検索回数・モデルの選択肢が拡大</td></tr>
+<tr><td>NotebookLM</td><td>あり（無料で高機能）</td><td>Google AIプランに連動</td><td>資料ベースのQ&A・要約に特化</td></tr>
+</table>
+</div>
+<p class="note">※ 2026年12月時点の目安です。料金・内容は変更されるため、契約前に各公式サイトでご確認ください。個人向け標準プランは月額3,000円前後で横並びになっています。</p>
+
+<h3>機能比較（普段使い3ツール）</h3>
+<div class="scroll">
+<table>
+<tr><th>項目</th><th class="c">ChatGPT</th><th class="c">Claude</th><th class="c">Gemini</th></tr>
+<tr><td>日本語の自然さ</td><td class="c">○</td><td class="c">◎</td><td class="c">○</td></tr>
+<tr><td>長文の読解・要約</td><td class="c">○</td><td class="c">◎</td><td class="c">○</td></tr>
+<tr><td>Web検索・最新情報</td><td class="c">◎</td><td class="c">○</td><td class="c">◎</td></tr>
+<tr><td>画像生成</td><td class="c">◎</td><td class="c">×</td><td class="c">○</td></tr>
+<tr><td>プログラミング支援</td><td class="c">◎</td><td class="c">◎</td><td class="c">○</td></tr>
+<tr><td>Googleサービス連携</td><td class="c">△</td><td class="c">△</td><td class="c">◎</td></tr>
+<tr><td>汎用性・機能の幅</td><td class="c">◎</td><td class="c">○</td><td class="c">○</td></tr>
+</table>
+</div>
+<p class="note">◎＝特に強い ○＝十分使える △＝限定的 ×＝非対応。運営者の使用感ベースの評価です。</p>
 </section>
 
 <section id="tools">
-  <h2>使っているAIツール</h2>
+<h2>ツール別レビュー</h2>
 
-  <div class="card">
-    <h3>Claude（クロード）</h3>
-    <p><span class="tag">文章作成</span><span class="tag">相談相手</span><span class="tag">プログラミング</span></p>
-    <p>長文の作成・推敲、考えごとの壁打ち、コードを書く作業で主力にしているAI。日本語の文章が自然で、長い文脈を踏まえたやり取りが得意です。有料プランは本気で毎日使う人向け。まず無料版で「自分の用途に合うか」を確かめるのがおすすめです。</p>
-  </div>
+<div class="card best">
+<h3><span class="rank">主力</span> Claude（クロード）</h3>
+<p><span class="tag">文章作成</span><span class="tag">相談相手</span><span class="tag">プログラミング</span></p>
+<p>長文の作成・推敲、考えごとの壁打ち、コードを書く作業で主力にしているAI。日本語が自然で、細かい指示（文体・文字数・構成）を守る精度が高いのが実感です。弱点は画像生成がないこと。有料プランは毎日使う人向けで、まず無料版で相性を確かめるのがおすすめです。</p>
+</div>
 
-  <div class="card">
-    <h3>ChatGPT</h3>
-    <p><span class="tag">汎用</span><span class="tag">画像生成</span><span class="tag">音声</span></p>
-    <p>一番の老舗で、機能の幅が広いのが強み。画像生成や音声会話まで1つで済ませたい人はまずここから。プランの種類が多いので、契約前に「自分が使う機能はどのプランからか」を確認するのが大事です。</p>
-  </div>
+<div class="card">
+<h3>ChatGPT</h3>
+<p><span class="tag">汎用</span><span class="tag">画像生成</span><span class="tag">音声</span></p>
+<p>老舗で、機能の幅がいちばん広いのが強み。画像生成や音声会話、データ分析まで1つで済ませたい人はまずここから。プランの種類が多いので、契約前に「自分が使う機能はどのプランからか」を確認するのが大事です。</p>
+</div>
 
-  <div class="card">
-    <h3>Gemini / Google AI Pro</h3>
-    <p><span class="tag">調べ物</span><span class="tag">Google連携</span><span class="tag">大容量ストレージ付き</span></p>
-    <p>Google検索やGoogleドライブとの連携が強み。有料のGoogle AI Proは大容量ストレージ（Google One）とセットになっているので、「ストレージも欲しい人」には実質的な割安感があります。月払いから年払いに切り替えると年間で大きく差が出るタイプの契約です。</p>
-  </div>
+<div class="card">
+<h3>Gemini / Google AI Pro</h3>
+<p><span class="tag">調べ物</span><span class="tag">Google連携</span><span class="tag">ストレージ付き</span></p>
+<p>Google検索やGmail・ドライブとの連携が強み。有料のGoogle AI Proは大容量ストレージ（Google One）とセットなので、「ストレージも欲しい人」には実質的な割安感があります。月払い→年払いの差が大きいタイプの契約で、年払いにすると月換算で半額以下になることもあります。</p>
+</div>
 
-  <div class="card">
-    <h3>画像生成AI</h3>
-    <p><span class="tag">イラスト</span><span class="tag">SNS素材</span><span class="tag">アバター</span></p>
-    <p>SNSのアイコンやブログの挿絵づくりに活用。ツールによって絵柄の得意分野が全然違うので、「描きたい絵柄」で選ぶのがコツです。無料枠やトライアルで数枚描いてから課金判断を。</p>
-  </div>
-</section>
+<div class="card">
+<h3>Perplexity</h3>
+<p><span class="tag">リサーチ</span><span class="tag">出典つき回答</span></p>
+<p>「調べて、出典つきで答える」ことに特化したAI。回答に出典が並ぶので裏取りがしやすく、調べ物の入口として優秀です。対話型AIと役割が違うので、併用する価値があります。</p>
+</div>
 
-<section id="usecase">
-  <h2>用途別の選び方</h2>
-  <table>
-    <tr><th>やりたいこと</th><th>向いているタイプ</th><th>選び方のポイント</th></tr>
-    <tr><td>文章を書く・直す</td><td>対話型AI（文章が得意なモデル）</td><td>長文の一貫性と日本語の自然さで選ぶ。無料版の出力で十分なことも多い</td></tr>
-    <tr><td>プログラミング</td><td>コード生成に強いAI＋開発環境連携</td><td>エディタやCLIと連携できるかで作業効率が激変する</td></tr>
-    <tr><td>調べ物・要約</td><td>検索連携型のAI</td><td>出典を示してくれるか、最新情報に当たれるかが大事</td></tr>
-    <tr><td>画像・イラスト生成</td><td>画像生成AI</td><td>絵柄の相性がすべて。課金前に無料枠で試す</td></tr>
-    <tr><td>なんでも相談・壁打ち</td><td>対話型AI全般</td><td>返答の「相性」は人による。2〜3個を無料で触って決めるのが正解</td></tr>
-  </table>
-  <p class="note">※ 特定のツールの優劣ではなく「用途との相性」で選ぶのが失敗しないコツです。</p>
+<div class="card">
+<h3>NotebookLM</h3>
+<p><span class="tag">資料分析</span><span class="tag">要約</span><span class="tag">無料で高機能</span></p>
+<p>PDFや資料を読み込ませて、内容について質問したり要約させたりするGoogle製ツール。手元の資料が根拠になるので、ハルシネーション（もっともらしい嘘）が起きにくいのが特徴です。無料で使える範囲が広いのも魅力。</p>
+</div>
+
+<div class="card">
+<h3>画像生成AI</h3>
+<p><span class="tag">イラスト</span><span class="tag">SNS素材</span><span class="tag">アバター</span></p>
+<p>SNSのアイコンやブログの挿絵づくりに活用。ツールによって絵柄の得意分野が全然違うので、「描きたい絵柄」で選ぶのがコツです。無料枠やトライアルで数枚描いてから課金判断を。</p>
+</div>
+
+<div class="card">
+<h3>運営者の使い分け</h3>
+<ul class="tight">
+<li>文章を書く・直す、相談、コード → <strong>Claude</strong>（主力）</li>
+<li>絵やイラストが要るとき → <strong>ChatGPT / Gemini</strong></li>
+<li>調べ物の入口と裏取り → <strong>Perplexity</strong></li>
+<li>資料を読み込ませて要約 → <strong>NotebookLM</strong></li>
+<li>Googleのメールやドキュメント周り → <strong>Gemini</strong></li>
+</ul>
+<p>全部を有料契約する必要はありません。無料版で全部触って、課金は主力の1つだけ、が現実的なバランスです。</p>
+</div>
 </section>
 
 <section id="price">
-  <h2>料金プランの考え方（サブスクで損しない）</h2>
-  <div class="card">
-    <h3>AIサブスクは「重複」が一番のムダ</h3>
-    <p>対話型AIを2つ3つと有料契約すると、月額だけで数万円になることも珍しくありません。実際に、運営者も複数のAIサブスクを契約して棚卸しをした経験があります。見直しの手順はシンプルです。</p>
-    <ul class="tight">
-      <li>契約中のAIサブスクをすべて書き出す（カード明細や決済サービスで確認）</li>
-      <li>「先月、実際に何回使ったか」をツールごとに思い出す</li>
-      <li>主力の1つを決めて、他は一旦無料プランに落とす</li>
-      <li>使い続けるものは月払い→年払いの差額をチェック（年払いで2割前後安くなるものも）</li>
-    </ul>
-    <p>「解約が怖い」ものほど、実は無料版で足りていることが多いです。まず落としてみて、困ったら戻す、で十分です。</p>
-  </div>
-  <div class="card">
-    <h3>有料プランの元が取れる目安</h3>
-    <ul class="tight">
-      <li>毎日使う作業（文章・コード・調べ物）がある → 元が取れやすい</li>
-      <li>週1回以下の利用 → 無料版で足りる可能性が高い</li>
-      <li>仕事の成果物に直結する → 時間単価で考えると割安なことが多い</li>
-    </ul>
-  </div>
+<h2>料金プランの考え方（サブスクで損しない）</h2>
+<div class="card">
+<h3>AIサブスクは「重複」が一番のムダ</h3>
+<p>対話型AIを2つ3つと有料契約すると、月額だけで数万円になることも珍しくありません。実際に、運営者も複数のAIサブスクを契約して棚卸しをした経験があります。見直しの手順はシンプルです。</p>
+<ul class="tight">
+<li>契約中のAIサブスクをすべて書き出す（カード明細や家計簿アプリで確認）</li>
+<li>「先月、実際に何回使ったか」をツールごとに思い出す</li>
+<li>主力の1つを決めて、他は一旦無料プランに落とす</li>
+<li>使い続けるものは月払い→年払いの差額をチェック（年払いで大きく安くなるものも）</li>
+</ul>
+<p>「解約が怖い」ものほど、実は無料版で足りていることが多いです。まず落としてみて、困ったら戻す、で十分です。</p>
+</div>
+<div class="card">
+<h3>有料プランの元が取れる目安</h3>
+<ul class="tight">
+<li>毎日使う作業（文章・コード・調べ物）がある → 元が取れやすい</li>
+<li>週1回以下の利用 → 無料版で足りる可能性が高い</li>
+<li>仕事の成果物に直結する → 時間単価で考えると割安なことが多い</li>
+</ul>
+</div>
+<div class="card">
+<h3>迷ったときの3つの質問</h3>
+<ul class="tight">
+<li>Q1. いちばん多い用途は「文章」「調べ物」「画像」「コード」のどれ？</li>
+<li>Q2. Googleのサービス（Gmail・ドライブ）を日常的に使っている？</li>
+<li>Q3. その用途で、無料版の上限に実際に当たったことがある？</li>
+</ul>
+<p>Q3が「ない」なら、まだ課金は不要です。上限に当たって初めて、そのツールの有料化を検討すれば十分間に合います。</p>
+</div>
 </section>
 
 <section id="build">
-  <h2>AI環境構築ログ</h2>
-  <div class="card">
-    <p>クラウドのAIだけじゃなく、「自分のPCでAIを動かす」環境づくりも進行中です。ミニPCを中核に、ローカルAIマシンとクラウドAIを組み合わせる構成を検討しています。パーツ選びや費用感、つまずいたポイントは順次このコーナーで公開していきます。</p>
-    <ul class="tight">
-      <li>第1回：なぜローカルAI環境を作るのか（クラウドとの使い分け）</li>
-      <li>第2回：最小構成の見積もり（GPU搭載マシン1台から始める）</li>
-      <li>第3回：リモート接続とセキュリティ（Tailscaleの活用）</li>
-    </ul>
-    <p class="note">※ 構築ログは順次更新予定です。</p>
-  </div>
+<h2>AI環境構築ログ</h2>
+<div class="card">
+<p>クラウドのAIだけじゃなく、「自分のPCでAIを動かす」環境づくりも進行中です。ミニPCを中核に、ローカルAIマシンとクラウドAIを組み合わせる構成を検討しています。パーツ選びや費用感、つまずいたポイントは順次このコーナーで公開していきます。</p>
+<ul class="tight">
+<li>第1回：なぜローカルAI環境を作るのか（クラウドとの使い分け）</li>
+<li>第2回：最小構成の見積もり（GPU搭載マシン1台から始める）</li>
+<li>第3回：リモート接続とセキュリティ（Tailscaleの活用）</li>
+</ul>
+<p class="note">※ 構築ログは順次更新予定です。</p>
+</div>
 </section>
 
 <section id="services">
-  <h2>おすすめAIサービス</h2>
-  <p class="note">AI活用の幅を広げる、ジャンル別のおすすめサービスです（アフィリエイトリンクを含みます）。</p>
+<h2>おすすめAIサービス</h2>
+<p class="note">AI活用の幅を広げる、ジャンル別のおすすめサービスです（アフィリエイトリンクを含みます）。</p>
 
-  <div class="card">
-    <h3>Value AI Writer by GMO</h3>
-    <p><span class="tag">記事作成</span><span class="tag">SEO</span><span class="tag">ブログ運営</span></p>
-    <p>SEO記事の生成に特化したAIライティングツール。ブログやサイトの記事づくりをAIで効率化したい人向けです。</p>
-    <p><a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BIINV+3WIBJM+1JUK+1HL85U" rel="nofollow sponsored noopener" target="_blank">高品質SEO記事生成AIツール【Value AI Writer byGMO】</a></p>
-  </div>
+<div class="card">
+<h3>Value AI Writer by GMO</h3>
+<p><span class="tag">記事作成</span><span class="tag">SEO</span><span class="tag">ブログ運営</span></p>
+<p>SEO記事の生成に特化したAIライティングツール。ブログやサイトの記事づくりをAIで効率化したい人向けです。</p>
+<p><a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BIINV+3WIBJM+1JUK+1HL85U" rel="nofollow sponsored noopener" target="_blank">高品質SEO記事生成AIツール</a></p>
+</div>
 
-  <div class="card">
-    <h3>文賢（ぶんけん）</h3>
-    <p><span class="tag">文章作成</span><span class="tag">推敲支援</span></p>
-    <p>AIを搭載した文章作成アドバイスツール。書いた文章の読みやすさや表現をチェックして、伝わる文章に整える支援をしてくれます。</p>
-    <p><a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BIINV+3XP6R6+3Q2O+HVFKY" rel="nofollow sponsored noopener" target="_blank">文章作成アドバイスツール【文賢】</a></p>
-  </div>
+<div class="card">
+<h3>文賢（ぶんけん）</h3>
+<p><span class="tag">文章作成</span><span class="tag">推敲支援</span></p>
+<p>AIを搭載した文章作成アドバイスツール。書いた文章の読みやすさや表現をチェックして、伝わる文章に整える支援をしてくれます。</p>
+<p><a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BIINV+3XP6R6+3Q2O+HVFKY" rel="nofollow sponsored noopener" target="_blank">文章作成アドバイスツール</a></p>
+</div>
 
-  <div class="card">
-    <h3>PLAUD NOTE</h3>
-    <p><span class="tag">AIボイスレコーダー</span><span class="tag">議事録</span><span class="tag">文字起こし</span></p>
-    <p>録音から文字起こし・要約までをAIでこなすボイスレコーダー。会議の議事録づくりや、思いつきのメモを音声で残す用途に。</p>
-    <p><a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BIINV+3ZHHKI+5J4W+5YZ76" rel="nofollow sponsored noopener" target="_blank">PLAUD NOTE</a></p>
-  </div>
+<div class="card">
+<h3>PLAUD NOTE</h3>
+<p><span class="tag">AIボイスレコーダー</span><span class="tag">議事録</span><span class="tag">文字起こし</span></p>
+<p>録音から文字起こし・要約までをAIでこなすボイスレコーダー。会議の議事録づくりや、思いつきのメモを音声で残す用途に。</p>
+<p><a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BIINV+3ZHHKI+5J4W+5YZ76" rel="nofollow sponsored noopener" target="_blank">PLAUD NOTE</a></p>
+</div>
 
-  <div class="card">
-    <h3>Awarefy</h3>
-    <p><span class="tag">メンタルケア</span><span class="tag">AI相談</span><span class="tag">アプリ</span></p>
-    <p>AI相談や認知行動療法ベースのコンテンツでメンタルケアを支援するアプリ。日々のコンディション管理にAIを使う選択肢です。</p>
-    <p><a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BIINV+3YW1YQ+5CBW+5ZEMQ" rel="nofollow sponsored noopener" target="_blank">【Awarefy】</a></p>
-  </div>
+<div class="card">
+<h3>Awarefy</h3>
+<p><span class="tag">メンタルケア</span><span class="tag">AI相談</span><span class="tag">アプリ</span></p>
+<p>AI相談や認知行動療法ベースのコンテンツでメンタルケアを支援するアプリ。日々のコンディション管理にAIを使う選択肢です。</p>
+<p><a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BIINV+3YW1YQ+5CBW+5ZEMQ" rel="nofollow sponsored noopener" target="_blank"></a></p>
+</div>
 
-  <div class="card">
-    <h3>英語添削アイディー</h3>
-    <p><span class="tag">英語学習</span><span class="tag">英文添削</span></p>
-    <p>AIと世界中の講師による英文添削サービス。書いた英文を添削してもらうことで、ライティング力を鍛えたい人向けです。</p>
-    <p><a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BIINV+461982+2KSK+5Z6WY" rel="nofollow sponsored noopener" target="_blank">英語添削アイディー</a></p>
-  </div>
+<div class="card">
+<h3>英語添削アイディー</h3>
+<p><span class="tag">英語学習</span><span class="tag">英文添削</span></p>
+<p>AIと世界中の講師による英文添削サービス。書いた英文を添削してもらうことで、ライティング力を鍛えたい人向けです。</p>
+<p><a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BIINV+461982+2KSK+5Z6WY" rel="nofollow sponsored noopener" target="_blank">英語添削アイディー</a></p>
+</div>
 </section>
 
-<section id="start">
-  <h2>これから始める人へ</h2>
-  <div class="card">
-    <p>AIツールは「まず無料で触る」が鉄則です。おすすめの始め方：</p>
-    <ul class="tight">
-      <li>対話型AIを2〜3個、無料版で1週間ずつ試す</li>
-      <li>自分の「いつもの作業」をそのまま頼んでみて、相性を比べる</li>
-      <li>「これがないと困る」と感じた1つだけ有料化する</li>
-      <li>3か月に1回、サブスクの棚卸しをする</li>
-    </ul>
-    <p>道具に振り回されず、自分の作業がどれだけ楽になったかで判断するのが長続きのコツです。</p>
-  </div>
+<section id="faq">
+<h2>よくある質問</h2>
+<div class="card">
+<dl class="faq">
+<dt>Q. 結局、どのAIを1つだけ選べばいい？</dt>
+<dd>A. 用途によります。文章中心ならClaude、なんでも1つで済ませたいならChatGPT、Googleサービス中心の生活ならGemini。どれも無料版があるので、1週間ずつ触って相性で決めるのが確実です。</dd>
+<dt>Q. 無料版だけでも十分使える？</dt>
+<dd>A. 多くの人には十分です。有料化の判断基準は「無料版の上限に実際に当たったかどうか」。当たったことがないなら、まだ課金は不要です。</dd>
+<dt>Q. 複数のAIを有料契約する意味はある？</dt>
+<dd>A. 用途がはっきり分かれている場合だけです。「文章はA、画像はB」と使い分けが固定しているなら意味がありますが、なんとなくの重複契約はムダになりがちです。まず主力1つに絞るのをおすすめします。</dd>
+<dt>Q. AIの回答は信用できる？</dt>
+<dd>A. 下書きや叩き台としては優秀ですが、事実確認は別途必要です。特に数字・日付・固有名詞は一次情報で裏取りを。出典を示すタイプのツール（Perplexityなど）を併用すると確認が楽になります。</dd>
+<dt>Q. 年払いと月払い、どちらが得？</dt>
+<dd>A. 使い続ける確信があるなら年払いが得なことが多いです（サービスによっては月換算で半額以下になる例も）。ただし「試しに1か月」の段階では月払いが安全です。</dd>
+</dl>
+</div>
 </section>
 
 <section id="disclosure">
-  <h2>運営方針</h2>
-  <div class="card">
-    <p class="note">当サイトは、運営者が実際に利用している（または利用を検討した）サービスを中心に紹介しています。記事にはアフィリエイトリンクが含まれる場合があり、リンク経由で申込みがあった場合、運営者に紹介料が支払われることがあります。料金やプラン内容は変更されることがあるため、申込み前に必ず各公式サイトで最新情報をご確認ください。</p>
-  </div>
+<h2>運営方針</h2>
+<div class="card">
+<p class="note">当サイトは、運営者が実際に利用している（または利用を検討した）サービスを中心に紹介しています。記事にはアフィリエイトリンクが含まれる場合があり、リンク経由で申込みがあった場合、運営者に紹介料が支払われることがあります。料金やプラン内容は変更されることがあるため、申込み前に必ず各公式サイトで最新情報をご確認ください。</p>
+</div>
 </section>
 
 </main>
 <footer>
-  <p>AIツール活用ナビ</p>
-  <p>実際に使っているAIツールの正直レビューと活用ガイド</p>
+<p>AIツール活用ナビ</p>
+<p>実際に使っているAIツールの正直レビューと活用ガイド</p>
 </footer>
 </body>
 </html>
