@@ -2,11 +2,13 @@
 //
 // 使い方:
 //   node site/build.mjs          articles/*.md から dist/ にサイト一式を書き出す
-//   node site/build.mjs --check  記事ファイルを検査するだけ（dist/ は作らない）
+//   node site/build.mjs --check  記事ファイルを厳しく検査するだけ（dist/ は作らない）
 //
-// 記事ファイルの書き方は AGENTS.md を参照。記事に不備があると、どのファイルの
-// どこが悪いかを表示して終了コード 1 で止まる。Vercel では組み立てが失敗すると
-// 公開中のページはそのまま残る。
+// 記事ファイルの書き方は AGENTS.md / MUSE.md を参照。
+// ふだんの組み立て（Vercel で動くもの）は、不備のある記事だけを公開せずに飛ばし、
+// ほかの記事は公開を続ける（飛ばした記事と理由は「公開しない記事」として表示する）。
+// 画像の指定先が見つからないときは、その画像だけを外して記事は公開する。
+// --check では、不備が1つでもあれば終了コード 1 で止まる。
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -23,6 +25,7 @@ const ads = readJson(path.join(SITE_DIR, "ads.json"));
 const GENRES = new Map(config.genres.map((g) => [g.key, g]));
 const ADS = new Map(ads.map((a) => [a.id, a]));
 const ACTIVE_ADS = ads.filter((a) => a.active !== false);
+const warnings = [];
 const KNOWN_KEYS = new Set(["title", "date", "genre", "summary", "aina", "company", "tags", "event", "image", "thumb", "ad", "importance", "source"]);
 const REQUIRED_KEYS = ["title", "date", "genre", "summary", "aina"];
 
@@ -155,8 +158,13 @@ function parseArticle(file) {
   }
   for (const k of ["image", "thumb"]) {
     if (!fm[k]) continue;
-    if (!fm[k].startsWith("/img/")) throw new Error(`${where}: ${k} は /img/ から始まるパスにしてください`);
-    if (!fs.existsSync(path.join(SITE_DIR, "static", fm[k]))) throw new Error(`${where}: ${k} の画像が見つかりません: site/static${fm[k]}`);
+    let problem = "";
+    if (!fm[k].startsWith("/img/")) problem = `${k} は /img/ から始まるパスにしてください: ${fm[k]}`;
+    else if (!fs.existsSync(path.join(SITE_DIR, "static", fm[k]))) problem = `${k} の画像が見つかりません: site/static${fm[k]}`;
+    if (!problem) continue;
+    if (CHECK_ONLY) throw new Error(`${where}: ${problem}`);
+    warnings.push(`${where}: ${problem}（画像なしで公開します）`);
+    fm[k] = "";
   }
   if (fm.ad && !ADS.has(fm.ad)) throw new Error(`${where}: ad「${fm.ad}」は site/ads.json にありません`);
   const importance = fm.importance ? Number(fm.importance) : 3;
@@ -190,8 +198,12 @@ function loadArticles() {
     try { list.push(parseArticle(path.join(ARTICLES_DIR, f))); } catch (e) { errors.push(e.message); }
   }
   if (errors.length) {
-    console.error(`記事ファイルに問題があります（${errors.length}件）:\n` + errors.map((e) => `  - ${e}`).join("\n"));
-    process.exit(1);
+    const text = errors.map((e) => `  - ${e}`).join("\n");
+    if (CHECK_ONLY || !list.length) {
+      console.error(`記事ファイルに問題があります（${errors.length}件）:\n${text}`);
+      process.exit(1);
+    }
+    console.warn(`公開しない記事があります（${errors.length}件。直して push し直せば公開されます）:\n${text}`);
   }
   return list.sort((a, b) => b.date - a.date || (a.id < b.id ? 1 : -1));
 }
@@ -442,6 +454,7 @@ function main() {
   }
   files.set("style.css", css);
 
+  if (warnings.length) console.warn(`注意（${warnings.length}件）:\n` + warnings.map((w) => `  - ${w}`).join("\n"));
   if (CHECK_ONLY) {
     console.log(`検査OK: 記事 ${list.length} 本（ページ ${files.size} 枚分を組み立てられることを確認）`);
     return;

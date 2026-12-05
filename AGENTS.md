@@ -5,8 +5,9 @@ main に push すると、Vercel が `node site/build.mjs` でサイトを組み
 
 ## 役割分担
 
-- 記事を書く：agy（Google Antigravity の CLI）。この PC のタスク スケジューラが3時間おきに `writer/` の仕組みを動かす。
+- 記事を書く：muse（利用者のスマホのエージェント）。`articles/` に記事ファイルを置いて main に直接 push する。書き方は [MUSE.md](MUSE.md)。
 - サイトの仕組み（デザイン、組み立て、広告、公開の流れ）：Claude Code。
+- agy で記事を書く仕組み（`writer/`）は残してあるが、2026-12-05 から止めている（agy の枠をほかの作業に使うため）。
 
 ## フォルダの構成
 
@@ -18,7 +19,7 @@ main に push すると、Vercel が `node site/build.mjs` でサイトを組み
   - `style.css` … デザイン。
   - `pages/` … 固定ページ（プライバシーポリシーなど）。
   - `static/` … 画像など。そのまま公開される（`/img/...`）。
-- `writer/` … 記事を書かせる仕組み。
+- `writer/` … agy に記事を書かせる仕組み（いまは止めている）。
   - `write.mjs` … agy に記事を書かせ、検査して保存し、コミットして push する。`--dry-run` で保存まで。
   - `prompt.md` … agy に渡す編集ルール。
   - `config.json` … 使うモデル、時間切れ、枠が少ないときに見送る基準など。
@@ -62,8 +63,14 @@ aina: アイナのひとこと
 - 手元で見た目を確かめるときは、`node site/build.mjs` のあと `python -m http.server 8765 --directory dist` で http://localhost:8765 を開く。
 - Windows の Node 24 では、日本語を含むパス（`G:\マイドライブ\…`）に `fs.rmSync` / `fs.cpSync` の recursive を使うと、何も表示せずに落ちる。フォルダの削除やコピーは自前で処理する。
 
-## 自動実行のしくみ（この PC）
+## 不備のある記事の扱い
 
-- Windows のタスク スケジューラの「KakeAI-Matome-Writer」が、0時から3時間おきに `writer/run-hidden.vbs` を動かす。
+- ふだんの組み立て（Vercel）は、不備のある記事だけを公開せずに飛ばし、ほかの記事は公開を続ける。飛ばした記事と理由は、Vercel の組み立ての記録に「公開しない記事」として出る。
+- 画像の指定先が見つからない記事は、画像なしで公開する。
+- `node site/build.mjs --check` は、不備が1つでもあれば止まる（push の前の確かめに使う）。
+
+## agy による自動実行のしくみ（この PC、いまは停止中）
+
+- Windows のタスク スケジューラの「KakeAI-Matome-Writer」が、0時から3時間おきに `writer/run-hidden.vbs` を動かす。2026-12-05 から無効にしてある（タスク スケジューラで有効に戻せば再開する）。
 - 書き手は Google ドライブの外にある専用の複製（ホームフォルダ直下の `kake-ai-writer\repo`）で動く。毎回 `git pull` してから書き、push する。記録はその複製の `writer/logs/` に残る。
 - Claude デスクトップアプリ（MSIX）の中で動くコマンドが `AppData` に書いたものは、アプリ専用の場所（`AppData\Local\Packages\Claude_*\LocalCache`）に振り替えられ、タスク スケジューラからは見えない。自動実行で使うものは `AppData` の外に置く。agy もアプリの中でインストールされているため、`write.mjs` がその場所を探して起動する。
