@@ -1,0 +1,5 @@
+dist/
+writer/logs/
+writer/work/
+.claude/
+node_modules/

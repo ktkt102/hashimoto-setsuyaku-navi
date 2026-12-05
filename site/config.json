@@ -1,0 +1,25 @@
+{
+  "siteName": "AIまとめナビ",
+  "siteUrl": "https://kake-ai.jp",
+  "tagline": "生成AIの話題を毎日まとめる、出典つきAIニュースまとめサイト",
+  "description": "ChatGPT・Claude・Geminiなど生成AIの最新ニュースや話題を、出典つきで分かりやすくまとめるAI情報まとめサイト。各記事の最後にはマスコット「アイナ」のコメントつき。",
+  "mascot": { "name": "アイナ", "image": "/img/aina.jpg" },
+  "topCount": 40,
+  "pickupDays": 7,
+  "pickupCount": 5,
+  "relatedCount": 5,
+  "feedCount": 30,
+  "genres": [
+    { "key": "agent", "label": "AIエージェント", "color": "#ef4444" },
+    { "key": "chat", "label": "チャットAI", "color": "#0d9488" },
+    { "key": "model", "label": "AIモデル", "color": "#6366f1" },
+    { "key": "media", "label": "画像・動画", "color": "#f59e0b" },
+    { "key": "voice", "label": "音声AI", "color": "#0ea5e9" },
+    { "key": "device", "label": "アプリ・デバイス", "color": "#8b5cf6" },
+    { "key": "dev", "label": "開発ツール", "color": "#475569" },
+    { "key": "business", "label": "ビジネス", "color": "#be185d" },
+    { "key": "domestic", "label": "国内AI", "color": "#10b981" },
+    { "key": "society", "label": "規制・社会", "color": "#78716c" }
+  ],
+  "adsense": { "client": "" }
+}

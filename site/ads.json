@@ -1,0 +1,47 @@
+[
+  {
+    "id": "value-ai-writer",
+    "name": "Value AI Writer",
+    "desc": "AIがSEO記事の構成・執筆をサポート。ブログやアフィリエイト記事づくりに。",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3WIBJM+1JUK+1HL85U",
+    "network": "A8.net",
+    "genres": ["agent", "model", "media", "dev", "business"],
+    "active": true
+  },
+  {
+    "id": "plaud-note",
+    "name": "Plaud Note",
+    "desc": "カード型AIボイスレコーダー。録音→文字起こし→要約まで自動。",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3ZHHKI+5J4W+5YZ76",
+    "network": "A8.net",
+    "genres": ["voice", "device", "business"],
+    "active": true
+  },
+  {
+    "id": "bunken",
+    "name": "文賢",
+    "desc": "AI×人の力で文章を磨く推敲支援ツール。誤字脱字から表現の提案まで。",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3XP6R6+3Q2O+HVFKY",
+    "network": "A8.net",
+    "genres": ["chat", "media", "domestic"],
+    "active": true
+  },
+  {
+    "id": "awarefy",
+    "name": "Awarefy",
+    "desc": "AIメンタルパートナー。認知行動療法ベースで気持ちの整理をサポート。",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3YW1YQ+5CBW+5ZEMQ",
+    "network": "A8.net",
+    "genres": ["chat", "device", "society"],
+    "active": true
+  },
+  {
+    "id": "eigo-idy",
+    "name": "英語添削アイディー",
+    "desc": "AIと世界中の講師による英文添削サービス。英語のライティング力を鍛えたい人に。",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIINV+461982+2KSK+5Z6WY",
+    "network": "A8.net",
+    "genres": ["chat", "domestic", "society"],
+    "active": true
+  }
+]

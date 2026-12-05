@@ -1,0 +1,8 @@
+{
+  "model": "gemini-4-neon-medium",
+  "timeoutMinutes": 20,
+  "agyExtraArgs": ["--sandbox"],
+  "recentCount": 40,
+  "minWeeklyRemainingPercent": 20,
+  "eventTypes": ["発表", "公開", "開始", "発売", "案内", "報道"]
+}
