@@ -212,7 +212,12 @@ function validate(a, now, recent) {
   return errs;
 }
 
-const REDIRECTORS = /(^|\.)vertexaisearch\.cloud\.google\.com$|(^|\.)google\.com$/;
+// 検索結果の転送用 URL だけを、行き先の URL に置き換える。
+// （ふつうの Google のページはログイン画面などに転送されることがあるので置き換えない）
+function isSearchRedirect(u) {
+  const x = new URL(u);
+  return x.hostname === "vertexaisearch.cloud.google.com" || (/^(www\.)?google\.[a-z.]+$/.test(x.hostname) && x.pathname === "/url");
+}
 
 function pageText(html) {
   return html
@@ -240,7 +245,7 @@ async function checkSources(a) {
       log(`出典が見つかりません（外します）: ${s.url}（HTTP ${res.status}）`);
       continue;
     }
-    if (REDIRECTORS.test(new URL(s.url).hostname) && res.url && res.url !== s.url) s.url = res.url; // 検索の転送用 URL は行き先に置き換える
+    if (isSearchRedirect(s.url) && res.url && res.url !== s.url) s.url = res.url;
     if (res.ok && /text\/html/.test(res.headers.get("content-type") || "")) {
       const src = pageText(await res.text());
       const W = 40;

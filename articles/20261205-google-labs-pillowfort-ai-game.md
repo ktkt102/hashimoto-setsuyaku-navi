@@ -8,7 +8,7 @@ summary: Google Labsは、Gemini 4を使ってブラウザ上で2D・3Dゲーム
 tags: Google Labs, Pillowfort, Gemini 4, ゲーム制作
 importance: 4
 source: Try Pillowfort, an experimental game creation tool built with game creators（Google公式ブログ） | https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/
-source: Pillowfort（Google Labs 公式ページ） | https://accounts.google.com/v3/signin/identifier?continue=https://labs.google.com/pillowfort/&followup=https://labs.google.com/pillowfort/&passive=1209600&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S1947492449:1796434374068028
+source: Pillowfort（Google Labs 公式ページ） | https://labs.google/pillowfort
 aina: プレイ中に画面を止めて丸を付けるだけで直せるの、プログラミングが分からなくても遊びやすそうだね。まずは公開されているゲームをリミックスして試してみるのも楽しそうだよ。
 ---
 
