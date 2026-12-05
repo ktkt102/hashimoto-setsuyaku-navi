@@ -61,3 +61,9 @@ aina: アイナのひとこと
 - main への push はすぐ本番に出る。push の前に `node site/build.mjs --check` を通す。
 - 手元で見た目を確かめるときは、`node site/build.mjs` のあと `python -m http.server 8765 --directory dist` で http://localhost:8765 を開く。
 - Windows の Node 24 では、日本語を含むパス（`G:\マイドライブ\…`）に `fs.rmSync` / `fs.cpSync` の recursive を使うと、何も表示せずに落ちる。フォルダの削除やコピーは自前で処理する。
+
+## 自動実行のしくみ（この PC）
+
+- Windows のタスク スケジューラの「KakeAI-Matome-Writer」が、0時から3時間おきに `writer/run-hidden.vbs` を動かす。
+- 書き手は Google ドライブの外にある専用の複製（ホームフォルダ直下の `kake-ai-writer\repo`）で動く。毎回 `git pull` してから書き、push する。記録はその複製の `writer/logs/` に残る。
+- Claude デスクトップアプリ（MSIX）の中で動くコマンドが `AppData` に書いたものは、アプリ専用の場所（`AppData\Local\Packages\Claude_*\LocalCache`）に振り替えられ、タスク スケジューラからは見えない。自動実行で使うものは `AppData` の外に置く。agy もアプリの中でインストールされているため、`write.mjs` がその場所を探して起動する。

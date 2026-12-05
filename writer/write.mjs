@@ -48,9 +48,19 @@ function jstNow() {
   return { y, m, d, h, mi, week: "日月火水木金土"[t.getUTCDay()], ymd: `${y}${p2(m)}${p2(d)}`, iso: `${y}-${p2(m)}-${p2(d)}T${p2(h)}:${p2(mi)}:00+09:00` };
 }
 
+// agy の実行ファイルを探す。Claude デスクトップアプリ（MSIX）の中でインストールした agy は、
+// AppData\Local\Packages\Claude_*\LocalCache\Local\agy にあり、アプリの外（タスク スケジューラ）からは
+// 通常の AppData\Local\agy としては見えないため、その場所も探す。環境変数 AGY_PATH があれば最優先。
 function agyPath() {
-  const p = path.join(process.env.LOCALAPPDATA || "", "agy", "bin", "agy.exe");
-  return fs.existsSync(p) ? p : "agy";
+  const local = process.env.LOCALAPPDATA || "";
+  const candidates = [process.env.AGY_PATH, path.join(local, "agy", "bin", "agy.exe")];
+  const pkgRoot = path.join(local, "Packages");
+  if (fs.existsSync(pkgRoot)) {
+    for (const d of fs.readdirSync(pkgRoot).filter((n) => /^Claude_/.test(n))) {
+      candidates.push(path.join(pkgRoot, d, "LocalCache", "Local", "agy", "bin", "agy.exe"));
+    }
+  }
+  return candidates.find((p) => p && fs.existsSync(p)) || "agy";
 }
 
 // 枠の残り（%）。読めなければ null。
