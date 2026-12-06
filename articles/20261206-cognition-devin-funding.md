@@ -7,6 +7,7 @@ event: 2026-12-03 発表
 summary: AIコーディングエージェントDevinを開発するCognitionが、評価額780億ドルで30億ドル超を調達しました。大手銀行Citiでは1万4000人のエンジニアがDevinを使い、技術ベンダー支出を30％削減したとしています。
 tags: Devin, Cognition, 資金調達, コーディングAI
 importance: 4
+image: /img/articles/20261206-cognition-devin-funding.jpg
 source: Cognition at $78B: Building and Securing the World's Software | https://cognition.com/blog/cognition-at-78b
 aina: 銀行のエンジニア1万4000人がAIエージェントに仕事を任せる時代になったんだね。お金の集まり方も桁違いで、コーディングAIの競争はまだまだ熱くなりそうだよ。
 ---
