@@ -21,5 +21,6 @@
     { "key": "domestic", "label": "国内AI", "color": "#10b981" },
     { "key": "society", "label": "規制・社会", "color": "#78716c" }
   ],
-  "adsense": { "client": "" }
+  "adsense": { "client": "" },
+  "analytics": { "ga4": "G-19ZB8B3KBP" }
 }
