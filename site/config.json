@@ -4,6 +4,8 @@
   "tagline": "生成AIの話題を毎日まとめる、出典つきAIニュースまとめサイト",
   "description": "ChatGPT・Claude・Geminiなど生成AIの最新ニュースや話題を、出典つきで分かりやすくまとめるAI情報まとめサイト。各記事の最後にはマスコット「アイナ」のコメントつき。",
   "mascot": { "name": "アイナ", "image": "/img/aina.jpg" },
+  "guideTitle": "アイナのおすすめガイド",
+  "guideSuffixes": ["igun-ai-tools", "plaud-note-guide", "awarefy-guide", "bunken-guide", "dmm-genai-camp-guide", "eigo-idy-guide"],
   "topCount": 40,
   "pickupDays": 7,
   "pickupCount": 5,
