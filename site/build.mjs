@@ -271,6 +271,21 @@ function groupedByDay(list) {
   return html;
 }
 
+// トップページのページ分け（1ページ目は / 、2ページ目以降は /page/<番号>.html）
+const pageUrl = (n) => (n <= 1 ? "/" : `/page/${n}.html`);
+const indexPageCount = (list) => Math.max(1, Math.ceil(list.length / (config.pageSize || 15)));
+
+function pagerHtml(current, total) {
+  if (total <= 1) return "";
+  const parts = [];
+  if (current > 1) parts.push(`<a class="pager-link" href="${pageUrl(current - 1)}">← 前へ</a>`);
+  for (let n = 1; n <= total; n++) {
+    parts.push(n === current ? `<span class="pager-num current">${n}</span>` : `<a class="pager-num" href="${pageUrl(n)}">${n}</a>`);
+  }
+  if (current < total) parts.push(`<a class="pager-link" href="${pageUrl(current + 1)}">次へ →</a>`);
+  return `<nav class="pager">${parts.join("")}</nav>`;
+}
+
 function layout({ title, description, urlPath, ogImage, ogType = "website", body, jsonLd }) {
   const canonical = absUrl(urlPath);
   const adsense = config.adsense && config.adsense.client
@@ -308,12 +323,18 @@ ${body}
 
 // ---------------------------------------------------------------- ページ
 
-function renderIndex(list) {
+function renderIndex(list, page = 1) {
   if (!list.length) {
     return layout({ title: `${config.siteName} | AIの話題ニュースを毎日まとめる`, description: config.description, urlPath: "/", body: `<div class="sec-title">🔥 新着ニュース</div><div class="about"><p>記事はまだありません。</p></div>` });
   }
-  const top = list.slice(0, config.topCount);
-  const [lead, ...rest] = top;
+  const totalPages = indexPageCount(list);
+  const pageItems = list.slice((page - 1) * (config.pageSize || 15), page * (config.pageSize || 15));
+  if (page > 1) {
+    // 2ページ目以降は記事一覧とページ送りだけ（おすすめガイド等は1ページ目のみ）
+    const body = `<div class="sec-title">🔥 新着ニュース（${page}ページ目）</div>${groupedByDay(pageItems)}${pagerHtml(page, totalPages)}`;
+    return layout({ title: `${config.siteName} | AIの話題ニュースを毎日まとめる（${page}ページ目）`, description: config.description, urlPath: pageUrl(page), body });
+  }
+  const [lead, ...rest] = pageItems;
   // 収益につながるガイド記事への導線。config.guideSuffixes の順に、公開済みのものだけ並べる。
   // 1本も公開されていないときは、見出しごと何も出さない。
   const guides = (config.guideSuffixes || [])
@@ -331,7 +352,7 @@ function renderIndex(list) {
     if (k !== last) { body += `<div class="day-label">${fmtDay(a.date)}</div>`; last = k; }
     body += postItem(a);
   }
-  if (list.length > top.length) body += `<p class="more"><a href="/archive.html">過去の記事をもっと見る →</a></p>`;
+  body += pagerHtml(1, totalPages);
   body += ainaTalk(lead.aina, `${config.mascot.name}のひとこと（最新記事より）`);
 
   const since = lead.date.getTime() - config.pickupDays * 86400e3;
@@ -441,7 +462,10 @@ function main() {
   updatedLabel = list.length ? fmtDate(list[0].date) : fmtDate(new Date());
 
   const files = new Map();
-  files.set("index.html", renderIndex(list));
+  const totalPages = indexPageCount(list);
+  for (let p = 1; p <= totalPages; p++) {
+    files.set(p === 1 ? "index.html" : `page/${p}.html`, renderIndex(list, p));
+  }
   for (const a of list) files.set(`${a.id}.html`, renderArticle(a, list));
   files.set("archive.html", renderList({ title: `記事一覧 | ${config.siteName}`, heading: "🗂 記事一覧", description: `${config.siteName}のすべての記事`, urlPath: "/archive.html", items: list, withGenres: true, allList: list }));
   const genresWithArticles = config.genres.filter((g) => list.some((a) => a.genre.key === g.key));
@@ -455,6 +479,7 @@ function main() {
   const lastmod = list.length ? isoDate(list[0].date) : undefined;
   files.set("sitemap.xml", renderSitemap(list, [
     { loc: "/", lastmod },
+    ...Array.from({ length: totalPages - 1 }, (_, i) => ({ loc: `/page/${i + 2}.html`, lastmod })),
     { loc: "/archive.html", lastmod },
     ...genresWithArticles.map((g) => ({ loc: `/genre/${g.key}.html`, lastmod })),
     { loc: "/privacy.html" },
