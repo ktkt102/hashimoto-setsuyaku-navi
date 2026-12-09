@@ -43,5 +43,23 @@
     "network": "A8.net",
     "genres": ["chat", "domestic", "society"],
     "active": true
+  },
+  {
+    "id": "dmm-genai-camp",
+    "name": "DMM 生成AI CAMP",
+    "desc": "ChatGPTなど生成AIを学んで仕事に活かすオンライン講座。学び放題プランあり。",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3PYJW2+5VEK+5YRHE",
+    "network": "A8.net",
+    "genres": ["business", "domestic", "dev"],
+    "active": true
+  },
+  {
+    "id": "hoken-no-ai",
+    "name": "ほけんのAI",
+    "desc": "AIがぴったりの相談相手を提案する無料オンライン保険相談。FPに気軽に相談できる。",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIINV+45FTMA+5E38+5YJRM",
+    "network": "A8.net",
+    "genres": ["business", "society"],
+    "active": true
   }
 ]
