@@ -297,7 +297,7 @@ function layout({ title, description, urlPath, ogImage, ogType = "website", body
 <link rel="alternate" type="application/rss+xml" title="${esc(config.siteName)}" href="/feed.xml">
 <link rel="stylesheet" href="/style.css?v=${cssVersion}">
 ${adsense}${ga}${ld}</head><body>
-<header class="site"><div class="header-in"><a href="/"><img class="face" src="${config.mascot.image}" alt="${esc(config.mascot.name)}"></a><div><a class="logo" href="/"><span class="ai">AI</span>まとめ<span class="navi">ナビ</span></a><div class="tagline">${esc(config.tagline)}</div></div><div class="updated">${esc(updatedLabel)} 更新</div></div></header><nav class="menu"><ul><li><a href="/">新着ニュース</a></li><li><a href="/#pickup">おすすめ記事</a></li><li><a href="/archive.html">記事一覧</a></li><li><a href="/#pr">おすすめAIサービス</a></li></ul></nav>
+<header class="site"><div class="header-in"><a href="/"><img class="face" src="${config.mascot.image}" alt="${esc(config.mascot.name)}"></a><div><a class="logo" href="/"><span class="ai">AI</span>まとめ<span class="navi">ナビ</span></a><div class="tagline">${esc(config.tagline)}</div></div><div class="updated">${esc(updatedLabel)} 更新</div></div></header><nav class="menu"><ul><li><a href="/">新着ニュース</a></li><li><a href="/#guide">おすすめガイド</a></li><li><a href="/#pickup">おすすめ記事</a></li><li><a href="/archive.html">記事一覧</a></li><li><a href="/#pr">おすすめAIサービス</a></li></ul></nav>
 <main>
 ${body}
 </main>
@@ -314,7 +314,16 @@ function renderIndex(list) {
   }
   const top = list.slice(0, config.topCount);
   const [lead, ...rest] = top;
-  let body = `<div class="sec-title">🔥 新着ニュース</div>`;
+  // 収益につながるガイド記事への導線。config.guideSuffixes の順に、公開済みのものだけ並べる。
+  // 1本も公開されていないときは、見出しごと何も出さない。
+  const guides = (config.guideSuffixes || [])
+    .map((s) => list.find((a) => a.id.endsWith(`-${s}`)))
+    .filter(Boolean);
+  let body = "";
+  if (guides.length) {
+    body += `<div class="sec-title" id="guide">📘 ${esc(config.guideTitle || "おすすめガイド")}</div><div class="guide-box">${guides.map(postItem).join("")}</div>`;
+  }
+  body += `<div class="sec-title">🔥 新着ニュース</div>`;
   body += `<div class="lead"><a href="${lead.url}">${thumb(lead, true)}</a><div><span class="badge-hot">最新</span><div class="meta">${genreTag(lead)}${esc(dateLabel(lead))}</div><h2><a href="${lead.url}">${esc(lead.title)}</a></h2><p>${esc(lead.summary)}</p></div></div>`;
   let last = dayKey(lead.date);
   for (const a of rest) {
