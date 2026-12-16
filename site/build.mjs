@@ -92,6 +92,12 @@ function renderMarkdown(md) {
       continue;
     }
     if (/^(-{3,}|\*{3,}|_{3,})$/.test(t)) { flushAll(); out.push("<hr>"); continue; }
+    if ((m = t.match(/^\[\[ad:([a-z0-9-]+)\]\]$/))) {
+      flushAll();
+      const ad = ADS.get(m[1]);
+      if (ad) out.push(adBox(ad));
+      continue;
+    }
     if ((m = t.match(/^[-*・]\s+(.*)$/)) || (m = t.match(/^\d+[.)．]\s+(.*)$/))) {
       const type = /^\d/.test(t) ? "ol" : "ul";
       flushPara(); flushQuote();
@@ -167,8 +173,12 @@ function parseArticle(file) {
     fm[k] = "";
   }
   if (fm.ad && !ADS.has(fm.ad)) throw new Error(`${where}: ad「${fm.ad}」は site/ads.json にありません`);
+  for (const m of body.matchAll(/\[\[ad:([a-z0-9-]+)\]\]/g)) {
+    if (!ADS.has(m[1])) throw new Error(`${where}: 本文の広告指定「${m[1]}」は site/ads.json にありません`);
+  }
   const importance = fm.importance ? Number(fm.importance) : 3;
   if (!(importance >= 1 && importance <= 5)) throw new Error(`${where}: importance は 1〜5 の数字にしてください`);
+  const bodyHtml = renderMarkdown(body);
   return {
     id,
     url: `/${id}.html`,
@@ -185,7 +195,8 @@ function parseArticle(file) {
     ad: fm.ad || "",
     importance,
     sources,
-    bodyHtml: renderMarkdown(body),
+    bodyHtml,
+    hasInlineAd: bodyHtml.includes('class="adbox"'),
   };
 }
 
@@ -379,7 +390,7 @@ function renderArticle(a, list) {
 ${a.image ? `<img class="eye" src="${esc(a.image)}" alt="">` : ""}
 ${a.bodyHtml}
 ${sources}
-${adBox(pickAd(a))}
+${a.hasInlineAd ? "" : adBox(pickAd(a))}
 ${ainaTalk(a.aina, `${config.mascot.name}のコメント`)}
 <p class="ai-note">この記事は、公開されている情報をもとにAIが作成しました。正確な情報は出典をご確認ください。</p>
 <a class="backlink" href="/">← 記事一覧に戻る</a>
