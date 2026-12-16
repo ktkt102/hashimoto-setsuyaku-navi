@@ -255,7 +255,11 @@ function postItem(a) {
 
 function adBox(ad) {
   if (!ad) return "";
-  return `<aside class="adbox"><div class="adlabel">広告・PR</div><p class="adname">${esc(ad.name)}</p><p class="addesc">${esc(ad.desc)}</p><a class="adbtn" href="${esc(ad.url)}" rel="nofollow sponsored noopener" target="_blank">${esc(ad.cta || "公式サイトで見る")}</a></aside>`;
+  const banner = ad.banner
+    ? `<a class="adbanner" href="${esc(ad.bannerUrl || ad.url)}" rel="nofollow sponsored noopener" target="_blank"><img src="${esc(ad.banner)}" alt="${esc(ad.name)}"${ad.bannerW ? ` width="${ad.bannerW}" height="${ad.bannerH}"` : ""} loading="lazy"></a>`
+    : "";
+  const imp = ad.imp ? `<img src="${esc(ad.imp)}" width="1" height="1" alt="" style="border:0">` : "";
+  return `<aside class="adbox"><div class="adlabel">広告・PR</div>${banner}<p class="adname">${esc(ad.name)}</p><p class="addesc">${esc(ad.desc)}</p><a class="adbtn" href="${esc(ad.url)}" rel="nofollow sponsored noopener" target="_blank">${esc(ad.cta || "公式サイトで見る")}</a>${imp}</aside>`;
 }
 
 function ainaTalk(text, who) {
