@@ -5,8 +5,19 @@
     "desc": "AIがSEO記事の構成・執筆をサポート。ブログやアフィリエイト記事づくりに。",
     "url": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3WIBJM+1JUK+1HL85U",
     "network": "A8.net",
-    "genres": ["agent", "model", "media", "dev", "business"],
-    "active": true
+    "genres": [
+      "agent",
+      "model",
+      "media",
+      "dev",
+      "business"
+    ],
+    "active": true,
+    "bannerUrl": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3WIBJM+1JUK+1HM30X",
+    "banner": "https://www24.a8.net/svt/bgt?aid=261204475236&wid=001&eno=01&mid=s00000007238009005000&mc=1",
+    "bannerW": 300,
+    "bannerH": 250,
+    "imp": "https://www18.a8.net/0.gif?a8mat=4BIINV+3WIBJM+1JUK+1HM30X"
   },
   {
     "id": "plaud-note",
@@ -14,8 +25,17 @@
     "desc": "カード型AIボイスレコーダー。録音→文字起こし→要約まで自動。",
     "url": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3ZHHKI+5J4W+5YZ76",
     "network": "A8.net",
-    "genres": ["voice", "device", "business"],
-    "active": true
+    "genres": [
+      "voice",
+      "device",
+      "business"
+    ],
+    "active": true,
+    "bannerUrl": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3ZHHKI+5J4W+5ZEMP",
+    "banner": "https://www22.a8.net/svt/bgt?aid=261204475241&wid=001&eno=01&mid=s00000025808001005000&mc=1",
+    "bannerW": 300,
+    "bannerH": 250,
+    "imp": "https://www19.a8.net/0.gif?a8mat=4BIINV+3ZHHKI+5J4W+5ZEMP"
   },
   {
     "id": "bunken",
@@ -23,8 +43,17 @@
     "desc": "AI×人の力で文章を磨く推敲支援ツール。誤字脱字から表現の提案まで。",
     "url": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3XP6R6+3Q2O+HVFKY",
     "network": "A8.net",
-    "genres": ["chat", "media", "domestic"],
-    "active": true
+    "genres": [
+      "chat",
+      "media",
+      "domestic"
+    ],
+    "active": true,
+    "bannerUrl": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3XP6R6+3Q2O+HXKQP",
+    "banner": "https://www28.a8.net/svt/bgt?aid=261204475238&wid=001&eno=01&mid=s00000017376003012000&mc=1",
+    "bannerW": 300,
+    "bannerH": 250,
+    "imp": "https://www10.a8.net/0.gif?a8mat=4BIINV+3XP6R6+3Q2O+HXKQP"
   },
   {
     "id": "awarefy",
@@ -32,8 +61,17 @@
     "desc": "AIメンタルパートナー。認知行動療法ベースで気持ちの整理をサポート。",
     "url": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3YW1YQ+5CBW+5ZEMQ",
     "network": "A8.net",
-    "genres": ["chat", "device", "society"],
-    "active": true
+    "genres": [
+      "chat",
+      "device",
+      "society"
+    ],
+    "active": true,
+    "bannerUrl": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3YW1YQ+5CBW+669JL",
+    "banner": "https://www24.a8.net/svt/bgt?aid=261204475240&wid=001&eno=01&mid=s00000024926001037000&mc=1",
+    "bannerW": 300,
+    "bannerH": 250,
+    "imp": "https://www12.a8.net/0.gif?a8mat=4BIINV+3YW1YQ+5CBW+669JL"
   },
   {
     "id": "eigo-idy",
@@ -41,8 +79,17 @@
     "desc": "AIと世界中の講師による英文添削サービス。英語のライティング力を鍛えたい人に。",
     "url": "https://px.a8.net/svt/ejp?a8mat=4BIINV+461982+2KSK+5Z6WY",
     "network": "A8.net",
-    "genres": ["chat", "domestic", "society"],
-    "active": true
+    "genres": [
+      "chat",
+      "domestic",
+      "society"
+    ],
+    "active": true,
+    "bannerUrl": "https://px.a8.net/svt/ejp?a8mat=4BIINV+461982+2KSK+66WOX",
+    "banner": "https://www28.a8.net/svt/bgt?aid=261204475252&wid=001&eno=01&mid=s00000012026001040000&mc=1",
+    "bannerW": 300,
+    "bannerH": 250,
+    "imp": "https://www17.a8.net/0.gif?a8mat=4BIINV+461982+2KSK+66WOX"
   },
   {
     "id": "dmm-genai-camp",
@@ -50,8 +97,17 @@
     "desc": "ChatGPTなど生成AIを学んで仕事に活かすオンライン講座。学び放題プランあり。",
     "url": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3PYJW2+5VEK+5YRHE",
     "network": "A8.net",
-    "genres": ["business", "domestic", "dev"],
-    "active": true
+    "genres": [
+      "business",
+      "domestic",
+      "dev"
+    ],
+    "active": true,
+    "bannerUrl": "https://px.a8.net/svt/ejp?a8mat=4BIINV+3PYJW2+5VEK+5YZ75",
+    "banner": "https://www20.a8.net/svt/bgt?aid=261204475225&wid=001&eno=01&mid=s00000027398001003000&mc=1",
+    "bannerW": 300,
+    "bannerH": 250,
+    "imp": "https://www15.a8.net/0.gif?a8mat=4BIINV+3PYJW2+5VEK+5YZ75"
   },
   {
     "id": "hoken-no-ai",
@@ -59,7 +115,15 @@
     "desc": "AIがぴったりの相談相手を提案する無料オンライン保険相談。FPに気軽に相談できる。",
     "url": "https://px.a8.net/svt/ejp?a8mat=4BIINV+45FTMA+5E38+5YJRM",
     "network": "A8.net",
-    "genres": ["business", "society"],
-    "active": true
+    "genres": [
+      "business",
+      "society"
+    ],
+    "active": true,
+    "bannerUrl": "https://px.a8.net/svt/ejp?a8mat=4BIINV+45FTMA+5E38+61JSH",
+    "banner": "https://www29.a8.net/svt/bgt?aid=261204475251&wid=001&eno=01&mid=s00000025154001015000&mc=1",
+    "bannerW": 300,
+    "bannerH": 250,
+    "imp": "https://www16.a8.net/0.gif?a8mat=4BIINV+45FTMA+5E38+61JSH"
   }
 ]
